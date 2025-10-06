@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Booking - LuxTravel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>LuxTravel</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="flights.html" class="nav-link">Flights</a>
+                <a href="hotels.html" class="nav-link">Hotels</a>
+                <a href="cars.html" class="nav-link">Cars</a>
+                <a href="activities.html" class="nav-link active">Activities</a>
+                <a href="insurance.html" class="nav-link">Insurance</a>
+                <div class="nav-user">
+                    <button class="btn-secondary" onclick="showLogin()">Login</button>
+                    <button class="btn-primary" onclick="showRegister()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Activity Search Section -->
+    <section class="activity-search-section">
+        <div class="container">
+            <h1>Discover Amazing Activities</h1>
+            <p>Find tours, experiences, and adventures around the world</p>
+            
+            <div class="search-container">
+                <div class="activity-search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Destination</label>
+                            <input type="text" id="activity-destination" placeholder="Where do you want to explore?">
+                            <div class="suggestions" id="destination-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="activity-date">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="activity-category">
+                                <option value="all">All Activities</option>
+                                <option value="tours">Tours & Sightseeing</option>
+                                <option value="adventure">Adventure Sports</option>
+                                <option value="culture">Culture & History</option>
+                                <option value="food">Food & Drink</option>
+                                <option value="nature">Nature & Wildlife</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="wellness">Wellness & Spa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Participants</label>
+                            <select id="activity-participants">
+                                <option value="1">1 Person</option>
+                                <option value="2">2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5+ People</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-search" onclick="searchActivities()">
+                        <i class="fas fa-search"></i> Search Activities
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="featured-categories">
+        <div class="container">
+            <h2>Popular Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('tours')">
+                    <i class="fas fa-camera"></i>
+                    <h3>Tours & Sightseeing</h3>
+                    <p>Guided tours and city exploration</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('adventure')">
+                    <i class="fas fa-mountain"></i>
+                    <h3>Adventure Sports</h3>
+                    <p>Thrilling outdoor activities</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('culture')">
+                    <i class="fas fa-landmark"></i>
+                    <h3>Culture & History</h3>
+                    <p>Museums, monuments, and heritage</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('food')">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Food & Drink</h3>
+                    <p>Culinary experiences and tastings</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('nature')">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Nature & Wildlife</h3>
+                    <p>Parks, safaris, and nature walks</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('entertainment')">
+                    <i class="fas fa-theater-masks"></i>
+                    <h3>Entertainment</h3>
+                    <p>Shows, concerts, and nightlife</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters">
+                <h3>Filter Activities</h3>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Price Range</label>
+                        <div class="price-range">
+                            <input type="range" id="price-min" min="0" max="500" value="0">
+                            <input type="range" id="price-max" min="0" max="500" value="500">
+                            <div class="price-display">
+                                <span>$<span id="price-min-display">0</span></span>
+                                <span>$<span id="price-max-display">500</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Duration</label>
+                        <select id="duration-filter">
+                            <option value="">Any Duration</option>
+                            <option value="1-3">1-3 hours</option>
+                            <option value="4-6">4-6 hours</option>
+                            <option value="full-day">Full day (7+ hours)</option>
+                            <option value="multi-day">Multi-day</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Rating</label>
+                        <select id="rating-filter">
+                            <option value="">Any Rating</option>
+                            <option value="4.5">4.5+ Stars</option>
+                            <option value="4.0">4.0+ Stars</option>
+                            <option value="3.5">3.5+ Stars</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Features</label>
+                        <div class="feature-filters">
+                            <label><input type="checkbox" value="skip-line"> Skip the Line</label>
+                            <label><input type="checkbox" value="free-cancellation"> Free Cancellation</label>
+                            <label><input type="checkbox" value="instant-confirmation"> Instant Confirmation</label>
+                            <label><input type="checkbox" value="mobile-ticket"> Mobile Ticket</label>
+                            <label><input type="checkbox" value="small-group"> Small Group</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Results -->
+    <section class="activity-results">
+        <div class="container">
+            <div class="results-header">
+                <h2>Available Activities</h2>
+                <div class="sort-options">
+                    <label>Sort by:</label>
+                    <select id="sort-activities">
+                        <option value="recommended">Recommended</option>
+                        <option value="price-low">Price (Low to High)</option>
+                        <option value="price-high">Price (High to Low)</option>
+                        <option value="rating">Customer Rating</option>
+                        <option value="duration">Duration</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="activity-results-container">
+                <!-- Activity results will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Details Modal -->
+    <div id="activity-details-modal" class="modal">
+        <div class="modal-content" style="max-width: 1000px; width: 95%;">
+            <span class="close" onclick="closeModal('activity-details-modal')">&times;</span>
+            <div id="activity-details-content">
+                <!-- Activity details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Gallery Modal -->
+    <div id="photo-gallery-modal" class="modal">
+        <div class="modal-content" style="max-width: 1200px; width: 95%;">
+            <span class="close" onclick="closeModal('photo-gallery-modal')">&times;</span>
+            <div id="photo-gallery-content">
+                <!-- Photo gallery will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="activities.js"></script>
+</body>
+</html>

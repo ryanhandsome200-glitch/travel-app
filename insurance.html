@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Insurance - LuxTravel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>LuxTravel</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#destinations" class="nav-link">Destinations</a>
+                <a href="flights.html" class="nav-link">Flights</a>
+                <a href="hotels.html" class="nav-link">Hotels</a>
+                <a href="cars.html" class="nav-link">Cars</a>
+                <a href="activities.html" class="nav-link">Activities</a>
+                <a href="insurance.html" class="nav-link active">Insurance</a>
+                <div class="nav-user">
+                    <button class="btn-secondary" onclick="showLogin()">Login</button>
+                    <button class="btn-primary" onclick="showRegister()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="insurance-hero">
+        <div class="container">
+            <h1>Travel with Confidence</h1>
+            <p>Protect your trip with comprehensive travel insurance coverage</p>
+        </div>
+    </section>
+
+    <!-- Insurance Plans -->
+    <section class="insurance-plans">
+        <div class="container">
+            <h2>Choose Your Protection Plan</h2>
+            <div class="plans-grid">
+                <div class="insurance-card">
+                    <div class="plan-header">
+                        <h3>Basic Coverage</h3>
+                        <div class="price">$29<span>/trip</span></div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Trip Cancellation up to $5,000</li>
+                            <li><i class="fas fa-check"></i> Medical Emergency up to $50,000</li>
+                            <li><i class="fas fa-check"></i> Lost Baggage up to $1,000</li>
+                            <li><i class="fas fa-check"></i> Trip Delay Coverage</li>
+                            <li><i class="fas fa-check"></i> 24/7 Emergency Assistance</li>
+                        </ul>
+                    </div>
+                    <button class="btn-primary" onclick="selectInsurancePlan('basic')">Select Basic</button>
+                </div>
+
+                <div class="insurance-card featured">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-header">
+                        <h3>Premium Coverage</h3>
+                        <div class="price">$59<span>/trip</span></div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Everything in Basic Plan</li>
+                            <li><i class="fas fa-check"></i> Trip Cancellation up to $10,000</li>
+                            <li><i class="fas fa-check"></i> Medical Emergency up to $100,000</li>
+                            <li><i class="fas fa-check"></i> Adventure Sports Coverage</li>
+                            <li><i class="fas fa-check"></i> Rental Car Coverage</li>
+                            <li><i class="fas fa-check"></i> Trip Interruption Coverage</li>
+                            <li><i class="fas fa-check"></i> Pre-existing Medical Conditions</li>
+                        </ul>
+                    </div>
+                    <button class="btn-primary" onclick="selectInsurancePlan('premium')">Select Premium</button>
+                </div>
+
+                <div class="insurance-card">
+                    <div class="plan-header">
+                        <h3>Comprehensive</h3>
+                        <div class="price">$99<span>/trip</span></div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Everything in Premium Plan</li>
+                            <li><i class="fas fa-check"></i> Cancel for Any Reason (75% refund)</li>
+                            <li><i class="fas fa-check"></i> Medical Emergency up to $250,000</li>
+                            <li><i class="fas fa-check"></i> Business Equipment Coverage</li>
+                            <li><i class="fas fa-check"></i> Identity Theft Protection</li>
+                            <li><i class="fas fa-check"></i> Concierge Services</li>
+                            <li><i class="fas fa-check"></i> Pet Coverage</li>
+                        </ul>
+                    </div>
+                    <button class="btn-primary" onclick="selectInsurancePlan('comprehensive')">Select Comprehensive</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-insurance">
+        <div class="container">
+            <h2>Why Choose Our Travel Insurance?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Comprehensive Protection</h3>
+                    <p>Coverage for medical emergencies, trip cancellations, lost baggage, and more</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock emergency assistance wherever you are in the world</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Competitive Rates</h3>
+                    <p>Best value coverage with transparent pricing and no hidden fees</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Easy Claims</h3>
+                    <p>Simple online claims process with quick reimbursements</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Details -->
+    <section class="coverage-details">
+        <div class="container">
+            <h2>What's Covered?</h2>
+            <div class="coverage-tabs">
+                <button class="coverage-tab active" data-tab="medical">Medical</button>
+                <button class="coverage-tab" data-tab="trip">Trip Protection</button>
+                <button class="coverage-tab" data-tab="baggage">Baggage</button>
+                <button class="coverage-tab" data-tab="emergency">Emergency</button>
+            </div>
+            
+            <div class="coverage-content">
+                <div class="coverage-panel active" id="medical">
+                    <h3>Medical Coverage</h3>
+                    <ul>
+                        <li>Emergency medical treatment abroad</li>
+                        <li>Hospital stays and surgery</li>
+                        <li>Emergency dental treatment</li>
+                        <li>Medical evacuation and repatriation</li>
+                        <li>Pre-existing medical conditions (Premium & Comprehensive)</li>
+                    </ul>
+                </div>
+                <div class="coverage-panel" id="trip">
+                    <h3>Trip Protection</h3>
+                    <ul>
+                        <li>Trip cancellation for covered reasons</li>
+                        <li>Trip interruption and early return</li>
+                        <li>Trip delay and missed connections</li>
+                        <li>Cancel for any reason (Comprehensive only)</li>
+                        <li>Travel document replacement</li>
+                    </ul>
+                </div>
+                <div class="coverage-panel" id="baggage">
+                    <h3>Baggage Protection</h3>
+                    <ul>
+                        <li>Lost, stolen, or damaged baggage</li>
+                        <li>Delayed baggage expenses</li>
+                        <li>Personal belongings coverage</li>
+                        <li>Sports equipment protection</li>
+                        <li>Electronics and gadgets</li>
+                    </ul>
+                </div>
+                <div class="coverage-panel" id="emergency">
+                    <h3>Emergency Services</h3>
+                    <ul>
+                        <li>24/7 emergency hotline</li>
+                        <li>Emergency cash advance</li>
+                        <li>Legal assistance abroad</li>
+                        <li>Embassy and consulate support</li>
+                        <li>Emergency message relay</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insurance Form Modal -->
+    <div id="insurance-form-modal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="closeModal('insurance-form-modal')">&times;</span>
+            <div id="insurance-form-content">
+                <!-- Insurance form will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="insurance.js"></script>
+</body>
+</html>

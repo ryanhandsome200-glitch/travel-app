@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Booking - LuxTravel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>LuxTravel</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="flights.html" class="nav-link active">Flights</a>
+                <a href="hotels.html" class="nav-link">Hotels</a>
+                <a href="cars.html" class="nav-link">Cars</a>
+                <a href="activities.html" class="nav-link">Activities</a>
+                <a href="insurance.html" class="nav-link">Insurance</a>
+                <div class="nav-user">
+                    <button class="btn-secondary" onclick="showLogin()">Login</button>
+                    <button class="btn-primary" onclick="showRegister()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flight Search Section -->
+    <section class="flight-search-section">
+        <div class="container">
+            <h1>Find Your Perfect Flight</h1>
+            <p>Compare prices from hundreds of airlines and travel sites</p>
+            
+            <div class="search-container">
+                <div class="trip-type">
+                    <label><input type="radio" name="trip-type" value="round-trip" checked> Round Trip</label>
+                    <label><input type="radio" name="trip-type" value="one-way"> One Way</label>
+                    <label><input type="radio" name="trip-type" value="multi-city"> Multi-city</label>
+                </div>
+                
+                <div class="flight-search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="text" id="flight-from" placeholder="Departure city">
+                            <div class="suggestions" id="from-suggestions"></div>
+                        </div>
+                        <div class="swap-button">
+                            <button type="button" onclick="swapCities()">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="text" id="flight-to" placeholder="Destination city">
+                            <div class="suggestions" id="to-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Departure</label>
+                            <input type="date" id="flight-departure">
+                        </div>
+                        <div class="form-group return-date">
+                            <label>Return</label>
+                            <input type="date" id="flight-return">
+                        </div>
+                        <div class="form-group">
+                            <label>Passengers</label>
+                            <div class="passenger-selector">
+                                <button type="button" onclick="showPassengerModal()">
+                                    <span id="passenger-display">1 Adult</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-search" onclick="searchFlights()">
+                        <i class="fas fa-search"></i> Search Flights
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters">
+                <h3>Filter Results</h3>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Price Range</label>
+                        <div class="price-range">
+                            <input type="range" id="price-min" min="0" max="2000" value="0">
+                            <input type="range" id="price-max" min="0" max="2000" value="2000">
+                            <div class="price-display">
+                                <span>$<span id="price-min-display">0</span></span>
+                                <span>$<span id="price-max-display">2000</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Airlines</label>
+                        <select id="airline-filter">
+                            <option value="">All Airlines</option>
+                            <option value="american">American Airlines</option>
+                            <option value="delta">Delta</option>
+                            <option value="united">United</option>
+                            <option value="southwest">Southwest</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Stops</label>
+                        <select id="stops-filter">
+                            <option value="">Any</option>
+                            <option value="0">Direct</option>
+                            <option value="1">1 Stop</option>
+                            <option value="2">2+ Stops</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Departure Time</label>
+                        <select id="time-filter">
+                            <option value="">Any Time</option>
+                            <option value="morning">Morning (6AM - 12PM)</option>
+                            <option value="afternoon">Afternoon (12PM - 6PM)</option>
+                            <option value="evening">Evening (6PM - 12AM)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flight Results -->
+    <section class="flight-results">
+        <div class="container">
+            <div class="results-header">
+                <h2>Available Flights</h2>
+                <div class="sort-options">
+                    <label>Sort by:</label>
+                    <select id="sort-flights">
+                        <option value="price">Price (Low to High)</option>
+                        <option value="duration">Duration</option>
+                        <option value="departure">Departure Time</option>
+                        <option value="rating">Rating</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="flight-results-container">
+                <!-- Flight results will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Passenger Modal -->
+    <div id="passenger-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('passenger-modal')">&times;</span>
+            <h3>Select Passengers</h3>
+            <div class="passenger-controls">
+                <div class="passenger-type">
+                    <span>Adults</span>
+                    <div class="counter">
+                        <button onclick="changePassengerCount('adults', -1)">-</button>
+                        <span id="adults-count">1</span>
+                        <button onclick="changePassengerCount('adults', 1)">+</button>
+                    </div>
+                </div>
+                <div class="passenger-type">
+                    <span>Children (2-11)</span>
+                    <div class="counter">
+                        <button onclick="changePassengerCount('children', -1)">-</button>
+                        <span id="children-count">0</span>
+                        <button onclick="changePassengerCount('children', 1)">+</button>
+                    </div>
+                </div>
+                <div class="passenger-type">
+                    <span>Infants (Under 2)</span>
+                    <div class="counter">
+                        <button onclick="changePassengerCount('infants', -1)">-</button>
+                        <span id="infants-count">0</span>
+                        <button onclick="changePassengerCount('infants', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="class-selection">
+                <h4>Class</h4>
+                <div class="class-options">
+                    <label><input type="radio" name="class" value="economy" checked> Economy</label>
+                    <label><input type="radio" name="class" value="premium"> Premium Economy</label>
+                    <label><input type="radio" name="class" value="business"> Business</label>
+                    <label><input type="radio" name="class" value="first"> First Class</label>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="updatePassengerDisplay()">Done</button>
+        </div>
+    </div>
+
+    <!-- Flight Details Modal -->
+    <div id="flight-details-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close" onclick="closeModal('flight-details-modal')">&times;</span>
+            <div id="flight-details-content">
+                <!-- Flight details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="flights.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxTravel - Your Ultimate Travel Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>LuxTravel</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="flights.html" class="nav-link">Flights</a>
+                <a href="hotels.html" class="nav-link">Hotels</a>
+                <a href="cars.html" class="nav-link">Cars</a>
+                <a href="activities.html" class="nav-link">Activities</a>
+                <a href="insurance.html" class="nav-link">Insurance</a>
+                <div class="nav-user">
+                    <button class="btn-secondary" onclick="showLogin()">Login</button>
+                    <button class="btn-primary" onclick="showRegister()">Sign Up</button>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Adventure</h1>
+            <p>Book flights, hotels, cars, and activities with AI-powered recommendations</p>
+            
+            <!-- Search Tabs -->
+            <div class="search-tabs">
+                <button class="tab-btn active" data-tab="flights">
+                    <i class="fas fa-plane"></i> Flights
+                </button>
+                <button class="tab-btn" data-tab="hotels">
+                    <i class="fas fa-bed"></i> Hotels
+                </button>
+                <button class="tab-btn" data-tab="cars">
+                    <i class="fas fa-car"></i> Cars
+                </button>
+                <button class="tab-btn" data-tab="activities">
+                    <i class="fas fa-map-marker-alt"></i> Activities
+                </button>
+            </div>
+
+            <!-- Flight Search Form -->
+            <div class="search-form active" id="flights-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>From</label>
+                        <input type="text" id="flight-from" placeholder="Departure city">
+                        <div class="suggestions" id="from-suggestions"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>To</label>
+                        <input type="text" id="flight-to" placeholder="Destination city">
+                        <div class="suggestions" id="to-suggestions"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Departure</label>
+                        <input type="date" id="flight-departure">
+                    </div>
+                    <div class="form-group">
+                        <label>Return</label>
+                        <input type="date" id="flight-return">
+                    </div>
+                    <div class="form-group">
+                        <label>Passengers</label>
+                        <select id="flight-passengers">
+                            <option value="1">1 Adult</option>
+                            <option value="2">2 Adults</option>
+                            <option value="3">3 Adults</option>
+                            <option value="4">4+ Adults</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-search" onclick="searchFlights()">
+                    <i class="fas fa-search"></i> Search Flights
+                </button>
+            </div>
+
+            <!-- Hotel Search Form -->
+            <div class="search-form" id="hotels-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Destination</label>
+                        <input type="text" id="hotel-destination" placeholder="Where are you going?">
+                    </div>
+                    <div class="form-group">
+                        <label>Check-in</label>
+                        <input type="date" id="hotel-checkin">
+                    </div>
+                    <div class="form-group">
+                        <label>Check-out</label>
+                        <input type="date" id="hotel-checkout">
+                    </div>
+                    <div class="form-group">
+                        <label>Guests</label>
+                        <select id="hotel-guests">
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4+ Guests</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-search" onclick="searchHotels()">
+                    <i class="fas fa-search"></i> Search Hotels
+                </button>
+            </div>
+
+            <!-- Car Search Form -->
+            <div class="search-form" id="cars-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pick-up Location</label>
+                        <input type="text" id="car-pickup" placeholder="City or airport">
+                    </div>
+                    <div class="form-group">
+                        <label>Pick-up Date</label>
+                        <input type="date" id="car-pickup-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Return Date</label>
+                        <input type="date" id="car-return-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Car Type</label>
+                        <select id="car-type">
+                            <option value="economy">Economy</option>
+                            <option value="compact">Compact</option>
+                            <option value="midsize">Midsize</option>
+                            <option value="luxury">Luxury</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-search" onclick="searchCars()">
+                    <i class="fas fa-search"></i> Search Cars
+                </button>
+            </div>
+
+            <!-- Activity Search Form -->
+            <div class="search-form" id="activities-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Destination</label>
+                        <input type="text" id="activity-destination" placeholder="Where do you want to explore?">
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="activity-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="activity-category">
+                            <option value="all">All Activities</option>
+                            <option value="tours">Tours</option>
+                            <option value="adventure">Adventure</option>
+                            <option value="culture">Culture</option>
+                            <option value="food">Food & Drink</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Participants</label>
+                        <select id="activity-participants">
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4+ People</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-search" onclick="searchActivities()">
+                    <i class="fas fa-search"></i> Search Activities
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Recommendations -->
+    <section class="recommendations">
+        <div class="container">
+            <h2>Personalized Recommendations</h2>
+            <p>Based on your preferences and travel history</p>
+            <div class="recommendation-grid" id="recommendations-grid">
+                <!-- Recommendations will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <h2>Popular Destinations</h2>
+            <div class="destination-grid">
+                <div class="destination-card" onclick="showDestination('paris')">
+                    <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=400" alt="Paris">
+                    <div class="destination-info">
+                        <h3>Paris, France</h3>
+                        <p>The City of Light</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" onclick="showDestination('tokyo')">
+                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400" alt="Tokyo">
+                    <div class="destination-info">
+                        <h3>Tokyo, Japan</h3>
+                        <p>Modern meets Traditional</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" onclick="showDestination('bali')">
+                    <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=400" alt="Bali">
+                    <div class="destination-info">
+                        <h3>Bali, Indonesia</h3>
+                        <p>Tropical Paradise</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.7</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card" onclick="showDestination('newyork')">
+                    <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400" alt="New York">
+                    <div class="destination-info">
+                        <h3>New York, USA</h3>
+                        <p>The Big Apple</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose LuxTravel?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI-Powered</h3>
+                    <p>Smart recommendations based on your preferences and travel patterns</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Payments</h3>
+                    <p>Multiple payment options with bank-level security</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Real-time Booking</h3>
+                    <p>Instant confirmation and live updates on your bookings</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer service for all your travel needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('profile-modal')">&times;</span>
+            <div class="profile-tabs">
+                <button class="profile-tab active" data-tab="profile-info">Profile</button>
+                <button class="profile-tab" data-tab="bookings">My Bookings</button>
+                <button class="profile-tab" data-tab="itinerary">Itinerary</button>
+                <button class="profile-tab" data-tab="preferences">Preferences</button>
+            </div>
+            <div id="profile-content">
+                <!-- Profile content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login-modal')">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <p>Don't have an account? <a href="#" onclick="showRegister()">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('register-modal')">&times;</span>
+            <h2>Create Your Account</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+                <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notification-container"></div>
+
+    <!-- Customer Support Chat -->
+    <div id="chat-widget">
+        <div id="chat-button" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div id="chat-window" class="hidden">
+            <div class="chat-header">
+                <h4>Customer Support</h4>
+                <button onclick="toggleChat()">&times;</button>
+            </div>
+            <div id="chat-messages"></div>
+            <div class="chat-input">
+                <input type="text" id="chat-message" placeholder="Type your message...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
